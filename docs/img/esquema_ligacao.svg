@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="Arial, Helvetica, sans-serif" font-size="14">
+<rect width="900" height="640" fill="#ffffff"/>
+<text x="450" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#2b2f55">ClimaSense — Esquema de ligação (ESP32 + 5 sensores)</text>
+<rect x="40" y="50" width="190" height="540" rx="12" fill="#1f2a44" stroke="#0e1424" stroke-width="2"/>
+<text x="135" y="78" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">ESP32 DevKit</text>
+<text x="215" y="104" text-anchor="end" fill="#fff" font-size="13">3V3</text>
+<path d="M230 100 H470" stroke="#d9480f" stroke-width="2.5" fill="none"/><circle cx="470" cy="100" r="4" fill="#d9480f"/>
+<text x="215" y="134" text-anchor="end" fill="#fff" font-size="13">GPIO4</text>
+<path d="M230 130 H470" stroke="#2f9e44" stroke-width="2.5" fill="none"/><circle cx="470" cy="130" r="4" fill="#2f9e44"/>
+<text x="215" y="194" text-anchor="end" fill="#fff" font-size="13">GPIO21 (SDA)</text>
+<path d="M230 190 H470" stroke="#1971c2" stroke-width="2.5" fill="none"/><circle cx="470" cy="190" r="4" fill="#1971c2"/>
+<text x="215" y="224" text-anchor="end" fill="#fff" font-size="13">GPIO22 (SCL)</text>
+<path d="M230 220 H470" stroke="#f08c00" stroke-width="2.5" fill="none"/><circle cx="470" cy="220" r="4" fill="#f08c00"/>
+<text x="215" y="339" text-anchor="end" fill="#fff" font-size="13">GPIO34 (ADC1)</text>
+<path d="M230 335 H470" stroke="#c2255c" stroke-width="2.5" fill="none"/><circle cx="470" cy="335" r="4" fill="#c2255c"/>
+<text x="215" y="429" text-anchor="end" fill="#fff" font-size="13">GPIO35 (ADC1)</text>
+<path d="M230 425 H470" stroke="#e8a60f" stroke-width="2.5" fill="none"/><circle cx="470" cy="425" r="4" fill="#e8a60f"/>
+<text x="215" y="499" text-anchor="end" fill="#fff" font-size="13">GPIO27 (IRQ)</text>
+<path d="M230 495 H470" stroke="#2a9db8" stroke-width="2.5" fill="none"/><circle cx="470" cy="495" r="4" fill="#2a9db8"/>
+<text x="215" y="566" text-anchor="end" fill="#fff" font-size="13">5V / VIN  ·  GND (comum)</text>
+<rect x="470" y="55" width="400" height="95" rx="10" fill="#e8f1ff" stroke="#3f86e6" stroke-width="2"/>
+<text x="485" y="76" font-weight="bold" fill="#1d4f9c">DHT22 (temperatura e umidade)</text>
+<text x="485" y="100" fill="#333">VCC → 3V3 (pino 3V3)</text><text x="485" y="130" fill="#333">DATA → GPIO4   ·   GND → GND</text>
+<rect x="470" y="160" width="400" height="80" rx="10" fill="#f1eaff" stroke="#8a68d8" stroke-width="2"/>
+<text x="485" y="180" font-weight="bold" fill="#5a3ea8">BMP280 (pressão, barramento I²C, 0x76)</text>
+<text x="485" y="196" fill="#333" font-size="12">VCC → 3V3 · GND → GND</text>
+<text x="485" y="214" fill="#333">SDA → GPIO21</text><text x="485" y="232" fill="#333">SCL → GPIO22</text>
+<rect x="470" y="250" width="400" height="125" rx="10" fill="#e9f8ef" stroke="#35a56a" stroke-width="2"/>
+<text x="485" y="270" font-weight="bold" fill="#1d7a49">MQ-135 (gases) — divisor de tensão em AO</text>
+<text x="485" y="290" fill="#333" font-size="13">VCC → 5V (aquecedor) · GND → GND</text>
+<text x="485" y="310" fill="#333" font-size="13">AO → R1 10 kΩ → [nó → GPIO34] → R2 15 kΩ → GND</text>
+<text x="485" y="340" fill="#7a2e00" font-weight="bold" font-size="13">Vout = Vin·R2/(R1+R2) = 5·15/(10+15) = 3,0 V</text>
+<text x="485" y="360" fill="#7a2e00" font-size="12">(abaixo do limite de 3,3 V do ADC do ESP32)</text>
+<rect x="470" y="385" width="400" height="75" rx="10" fill="#fff7e0" stroke="#e8a60f" stroke-width="2"/>
+<text x="485" y="406" font-weight="bold" fill="#8a6100">LDR (módulo LM393)</text>
+<text x="485" y="426" fill="#333" font-size="13">VCC → 3V3 · GND → GND</text><text x="485" y="446" fill="#333" font-size="13">AO → GPIO35 (ADC1)</text>
+<rect x="470" y="470" width="400" height="75" rx="10" fill="#e3f6fa" stroke="#2a9db8" stroke-width="2"/>
+<text x="485" y="491" font-weight="bold" fill="#1b6f82">Pluviômetro de báscula (reed switch)</text>
+<text x="485" y="511" fill="#333" font-size="13">Um terminal → GPIO27 (interrupção, pull-up interno)</text><text x="485" y="531" fill="#333" font-size="13">Outro terminal → GND</text>
+<text x="450" y="620" text-anchor="middle" fill="#555" font-size="12">Todos os GND interligados. Lógica e sensores em 3,3 V; somente o MQ-135 em 5 V. Cores dos fios são ilustrativas.</text>
+</svg>
